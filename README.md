@@ -43,7 +43,7 @@ Channels as stored and fed to the network, in this order:
 | `Hsig` | Significant wave height (m) | `swh` |
 | `mwd` | Mean wave direction (degrees) | `mwd` |
 | `Tp` | Peak wave period (s) | `pp1d` |
-| `Hswell` | Total swell height (m) | `shts` |
+| `Hswell` | Swell height (m), partitioned from the ERA5 directional wave spectra (Hanson and Phillips, 2001; Portilla et al., 2009) | derived from `d2fd` |
 | `swell_ratio` | `Hswell` / `Hsig` (dimensionless) | derived |
 
 ERA5 fields are interpolated to the 40 × 40 SWAN grid (0.05°). Bathymetry is a static field tiled over time and added as the last channel.
