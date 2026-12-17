@@ -7,8 +7,7 @@
 
 Both files are made with `scripts/make_sample_data.py`.
 
-The trained weights of the M2a/V4 surrogate are attached to the GitHub Release
-(they are larger than GitHub's 100 MB file limit).
+Trained weights are available from the authors on request.
 
 Source data: ERA5 (Copernicus Climate Change Service) and SWAN 41.31 output
 computed by the authors.
