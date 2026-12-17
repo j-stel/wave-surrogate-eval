@@ -1,13 +1,19 @@
 # Test data
 
-| File | Contents |
-| --- | --- |
-| `sample_2012_<month>_V4.nc` | One month of the 2012 test year for input set V4: ERA5 inputs interpolated to the 40 × 40 grid (`inputs`, bathymetry as the last channel), SWAN significant wave height (`hs_swan`) and bathymetry. Land cells are NaN. |
-| `norm_stats_V4.json` | Per-channel min–max normalisation statistics from the 2013 training year (ocean cells only). |
+March 2012, from the 2012 test year (31 windows × 24 hours on the 40 × 40 grid). The month includes the most energetic window of the test year (8 March, Hs up to 10.7 m).
 
-Both files are made with `scripts/make_sample_data.py`.
+| File | Variables | Contents |
+| --- | --- | --- |
+| `sample_2012_03_V4.nc` | `hs_swan`, `bathymetry` | SWAN 41.31 significant wave height (the reference) and water depth. Only the 1,299 ocean cells evaluated in the paper hold values; all other cells are NaN. |
+| `predictions_2012_03_M1_V4.nc` | `hs_pred` | Hs predicted by the M1 surrogate (2D U-Net baseline) with input set V4, for the same cells and hours. |
 
-Trained weights are available from the authors on request.
+Run the stratified evaluation on them:
 
-Source data: ERA5 (Copernicus Climate Change Service) and SWAN 41.31 output
-computed by the authors.
+```bash
+python scripts/evaluate.py --sample data/sample_2012_03_V4.nc \
+    --pred data/predictions_2012_03_M1_V4.nc --out results/
+```
+
+Expected pooled result for this month: RMSE 0.165 m, MAE 0.121 m, bias +0.018 m, n = 966,456 cell-hours.
+
+The ERA5 input fields are not redistributed here; they are available from the Copernicus Climate Change Service Climate Data Store. Trained weights are available from the authors on request.
