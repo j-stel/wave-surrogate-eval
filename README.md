@@ -9,7 +9,7 @@ The paper compares 25 neural-network surrogates of SWAN significant wave height 
 - the five architectures (`models/architectures.py`);
 - the training configuration used for all 25 surrogates (`config/training.yaml`);
 - the stratified evaluation framework (`evaluation/`);
-- a test sample from the 2012 evaluation year and the normalisation statistics (`data/`).
+- a test sample from the 2012 evaluation year: SWAN Hs, water depth and M1/V4 surrogate predictions for March 2012 (`data/`).
 
 Trained weights are available from the authors on request.
 
@@ -48,23 +48,16 @@ A GPU is not needed for prediction or evaluation.
 
 ## Quick start
 
-1. Train a model with the settings in `config/training.yaml`, or ask the authors for trained weights.
-2. Predict Hs for the test sample:
+Reproduce the stratified evaluation for the test sample:
 
-   ```bash
-   python scripts/predict.py --model M2a --weights m2a_v4.pt \
-       --sample data/sample_2012_01_V4.nc --stats data/norm_stats_V4.json \
-       --out predictions_M2a_V4.nc
-   ```
+```bash
+python scripts/evaluate.py --sample data/sample_2012_03_V4.nc \
+    --pred data/predictions_2012_03_M1_V4.nc --out results/
+```
 
-3. Run the stratified evaluation:
+This writes pooled, depth-band and sea-state tables to `results/`. Pooled result for the sample: RMSE 0.165 m, MAE 0.121 m, bias +0.018 m. Sea-state bands use percentiles of the file given; pass `--thresholds` with the full-year P50, P70, P90, P95 and P99 of SWAN Hs to match the paper's bands.
 
-   ```bash
-   python scripts/evaluate.py --sample data/sample_2012_01_V4.nc \
-       --pred predictions_M2a_V4.nc --out results/
-   ```
-
-   This writes pooled, depth-band and sea-state tables to `results/`. Use `--thresholds` to give the full-year SWAN Hs percentiles (P50, P70, P90, P95, P99) so that the sea-state bands match the paper.
+To evaluate your own surrogate, train it with the settings in `config/training.yaml`, write its predictions with `scripts/predict.py`, and run `evaluate.py` on them. `scripts/make_sample_data.py` builds a sample with ERA5 inputs from the experiment Zarr stores.
 
 ## Evaluation conventions
 
