@@ -16,7 +16,7 @@ inputs:                       # channels in the order fed to the network; bathym
   V3: [Hsig, mwd, Tp, u10, v10, bathymetry]
   V4: [Hswell, Hsig, mwd, Tp, u10, v10, bathymetry]
   V5: [swell_ratio, Hswell, Hsig, mwd, Tp, u10, v10, bathymetry]
-  # ERA5 sources: Hsig = swh, mwd = mwd, Tp = pp1d (peak wave period), Hswell = shts, swell_ratio = Hswell / Hsig
+  # ERA5 sources: Hsig = swh, mwd = mwd, Tp = pp1d (peak wave period), Hswell = swell height partitioned from the ERA5 2D wave spectra, swell_ratio = Hswell / Hsig
 
 target: SWAN significant wave height (Hsig), m
 
