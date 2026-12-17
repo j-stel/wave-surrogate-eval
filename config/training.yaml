@@ -10,12 +10,13 @@ data:
   land: NaN cells filled with 0.0; excluded from the loss by an ocean mask taken from the SWAN target
   normalisation: per-channel min-max to [0, 1], computed on ocean cells of the training year only
 
-inputs:                       # variables per input set; bathymetry is static, tiled over time and appended as the last channel
+inputs:                       # channels in the order fed to the network; bathymetry is static, tiled over time and appended last
   V1: [u10, v10]
   V2: [u10, v10, bathymetry]
-  V3: [swh, mwd, mwp, u10, v10, bathymetry]
-  V4: [swh, mwd, mwp, u10, v10, shts, bathymetry]
-  V5: [swh, mwd, mwp, u10, v10, shts, swell_ratio, bathymetry]
+  V3: [Hsig, mwd, Tp, u10, v10, bathymetry]
+  V4: [Hswell, Hsig, mwd, Tp, u10, v10, bathymetry]
+  V5: [swell_ratio, Hswell, Hsig, mwd, Tp, u10, v10, bathymetry]
+  # ERA5 sources: Hsig = swh, mwd = mwd, Tp = pp1d (peak wave period), Hswell = shts, swell_ratio = Hswell / Hsig
 
 target: SWAN significant wave height (Hsig), m
 
