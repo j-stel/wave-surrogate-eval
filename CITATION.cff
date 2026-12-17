@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article below."
+title: "wave-surrogate-eval"
+authors:
+  - family-names: Stella
+    given-names: Jana
+    affiliation: "The University of Manchester"
+license: MIT
+repository-code: "https://github.com/j-stel/wave-surrogate-eval"
+preferred-citation:
+  type: article
+  title: "Influence of input configuration and neural network architecture for surrogate downscale modelling of coastal wave physics"
+  authors:
+    - family-names: Stella
+      given-names: Jana
+    - family-names: Margetts
+      given-names: Lee
+  journal: "Environmental Modelling & Software"
+  status: submitted
