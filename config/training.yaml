@@ -1,0 +1,43 @@
+# Training configuration used for all 25 surrogates (5 architectures x 5 input sets).
+# Hyperparameters were fixed in advance and identical for every configuration.
+
+data:
+  grid: [40, 40]              # 0.05 deg cells, 57.4-59.4 N, 5.9-7.9 W (Outer Hebrides)
+  window_hours: 24            # each sample is a 24 h window of hourly fields
+  train_year: 2013
+  test_year: 2012             # never used for training, early stopping or model selection
+  validation: last 15% of the training windows, as one contiguous block (not shuffled across)
+  land: NaN cells filled with 0.0; excluded from the loss by an ocean mask taken from the SWAN target
+  normalisation: per-channel min-max to [0, 1], computed on ocean cells of the training year only
+
+inputs:                       # variables per input set; bathymetry is static, tiled over time and appended as the last channel
+  V1: [u10, v10]
+  V2: [u10, v10, bathymetry]
+  V3: [swh, mwd, mwp, u10, v10, bathymetry]
+  V4: [swh, mwd, mwp, u10, v10, shts, bathymetry]
+  V5: [swh, mwd, mwp, u10, v10, shts, swell_ratio, bathymetry]
+
+target: SWAN significant wave height (Hsig), m
+
+optimiser:
+  name: AdamW
+  learning_rate: 1.0e-4
+  weight_decay: 0.01          # PyTorch default
+  schedule: CosineAnnealingLR, T_max = 200
+
+training:
+  max_epochs: 200
+  batch_size: 32
+  early_stopping: {patience: 15, min_improvement: 1.0e-5, restore_best: true}
+  mixed_precision: true       # FP16 autocast on GPU
+  seed: 42
+
+loss:
+  name: masked MSE + spatial-gradient term
+  formula: MSE(ocean cells) + 0.1 * MSE(finite-difference gradients, ocean-ocean pairs)
+  gradient_weight: 0.1
+
+inference:
+  clip_hs_m: [0.0, 20.0]      # predictions clipped after denormalisation
+
+hardware: single NVIDIA T4 GPU (16 GB), PyTorch 2.5.1, CUDA 12.1
