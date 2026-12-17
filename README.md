@@ -27,13 +27,24 @@ Every model takes `(batch, time, lat, lon, channels)` and returns `(batch, time,
 
 ## Input sets
 
+Channels as stored and fed to the network, in this order:
+
 | Set | Channels | Variables |
 | --- | --- | --- |
-| V1 | 2 | u10, v10 |
-| V2 | 3 | u10, v10, bathymetry |
-| V3 | 6 | swh, mwd, mwp, u10, v10, bathymetry |
-| V4 | 7 | swh, mwd, mwp, u10, v10, shts, bathymetry |
-| V5 | 8 | swh, mwd, mwp, u10, v10, shts, swell ratio, bathymetry |
+| V1 | 2 | `u10`, `v10` |
+| V2 | 3 | `u10`, `v10`, bathymetry |
+| V3 | 6 | `Hsig`, `mwd`, `Tp`, `u10`, `v10`, bathymetry |
+| V4 | 7 | `Hswell`, `Hsig`, `mwd`, `Tp`, `u10`, `v10`, bathymetry |
+| V5 | 8 | `swell_ratio`, `Hswell`, `Hsig`, `mwd`, `Tp`, `u10`, `v10`, bathymetry |
+
+| Name | Meaning | ERA5 source |
+| --- | --- | --- |
+| `u10`, `v10` | Eastward and northward 10 m wind (m/s) | `u10`, `v10` |
+| `Hsig` | Significant wave height (m) | `swh` |
+| `mwd` | Mean wave direction (degrees) | `mwd` |
+| `Tp` | Peak wave period (s) | `pp1d` |
+| `Hswell` | Total swell height (m) | `shts` |
+| `swell_ratio` | `Hswell` / `Hsig` (dimensionless) | derived |
 
 ERA5 fields are interpolated to the 40 × 40 SWAN grid (0.05°). Bathymetry is a static field tiled over time and added as the last channel.
 
