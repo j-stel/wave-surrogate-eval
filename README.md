@@ -9,8 +9,9 @@ The paper compares 25 neural-network surrogates of SWAN significant wave height 
 - the five architectures (`models/architectures.py`);
 - the training configuration used for all 25 surrogates (`config/training.yaml`);
 - the stratified evaluation framework (`evaluation/`);
-- a test sample from the 2012 evaluation year and the normalisation statistics (`data/`);
-- trained weights for the best configuration, M2a with input set V4 (GitHub Release).
+- a test sample from the 2012 evaluation year and the normalisation statistics (`data/`).
+
+Trained weights are available from the authors on request.
 
 ## Architectures
 
@@ -47,7 +48,7 @@ A GPU is not needed for prediction or evaluation.
 
 ## Quick start
 
-1. Download `m2a_v4.pt` from the latest [Release](https://github.com/j-stel/wave-surrogate-eval/releases).
+1. Train a model with the settings in `config/training.yaml`, or ask the authors for trained weights.
 2. Predict Hs for the test sample:
 
    ```bash
